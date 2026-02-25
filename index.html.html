@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Mateus | Cartão Digital</title>
+
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans serif;
+                background: linear-gradient(135deg, #141e30, #243b55);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                color: white;
+            }
+            .card {
+                background: #2a2a2a;
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+                animation: aparecer 0.8s ease;
+
+            }
+            img {
+                max-width: 150px;
+                width: 100%;
+                height: auto;
+                border-radius: 50%;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            }
+            .foto {
+                width: 150px;;
+            }
+            h1 {
+                margin: 5px 0;
+            }
+            p {
+                opacity: 0.8;
+            }
+            .links {
+                display: flex;
+                gap: 15px;
+            }
+            .links a{
+                margin: 10px 0;
+                padding: 12px;
+                color: white;
+                text-decoration: none;
+                border-radius: 10px;
+                transition: 0.3s;
+                
+            }
+            .links a:hover {
+                background: #ff1e5a;
+            }
+            @keyframes aparecer {
+                from{
+                    opacity: 0;
+                    transform: translateY(30px);
+            
+                }
+                to{
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @media (max-width: 600px) {
+                .card {
+                    padding: 20px;
+                    width: 100%;
+                }
+            }
+          
+        </style>
+
+    </head>
+    <body>
+
+        <div class="card">
+            <img src="C:\Users\Acer\Downloads\eu2..jpeg" alt="Mateus">
+
+            <div class="texto">
+                <h1>Mateus Pinha</h1>
+                <p>Tenho 16 anos</p>
+                <p>Dev em formação • Músico • Jiu-Jítsu • Catól. Apost. Rom.</p>
+                <p>integrante do ministério de música do Filhos da Santa Cruz.</p>
+                <p>baterista da Banda Com Corrente</p>
+                <p>Aprendiz em fotografia</p>
+                <br>
+                <p>Vivendo com propósito, um dia de cada vez.</p>
+                <div class="links">
+                    <a href="https://www.instagram.com/pinhamateus?igsh=dnVpa3FkN3drNjJv">📸 instagram</a>
+                    <a href="https://www.tiktok.com/@mateus.pinha7?_r=1&_t=ZS-947PWxMTVGJ">🎵 TikTok</a>
+                </div>
+            </div>
+
+        </div>
+    </body>
+
+
+</html>
