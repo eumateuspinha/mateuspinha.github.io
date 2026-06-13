@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Minha Namorada ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px 20px;
+      max-width: 480px;
+      width: 90%;
+      background: white;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 16px;
+      margin: 12px 0;
+      border: 2px solid #ff9a9e;
+      border-radius: 16px;
+      font-size: 1.05rem;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 16px 50px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: all 0.3s;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    button:hover {
+      background: #c2185b;
+      transform: scale(1.05);
+    }
+
+    .message-page, .error-page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .message-page {
+      background: linear-gradient(135deg, #ffebee, #f8bbd0);
+    }
+
+    .error-page {
+      background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    }
+
+    .heart {
+      font-size: 90px;
+      animation: beat 1.1s infinite;
+      margin-bottom: 20px;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    .phrase {
+      font-size: 1.45rem;
+      font-style: italic;
+      color: #c2185b;
+      line-height: 1.5;
+      max-width: 90%;
+      margin: 25px auto;
+    }
+
+    .error-text {
+      font-size: 1.4rem;
+      color: #d32f2f;
+      margin: 20px 0;
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      background: #ff9a9e;
+      width: 100%;
+      max-width: 280px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela 1 -->
+  <div class="container" id="inputScreen">
+    <h1>Oi meu amor ❤️</h1>
+    <p>Como você está se sentindo hoje?</p>
+    
+    <textarea id="feeling" placeholder="Estou me sentindo..."></textarea>
+    
+    <p>Quem é o cara mais legal do mundo?</p>
+    <input id="boyName" placeholder="Nome">
+    
+    <button onclick="generateMessage()">Ver mensagem mágica</button>
+  </div>
+
+  <!-- Tela de Sucesso -->
+  <div class="message-page" id="messageScreen">
+    <div class="heart">💖</div>
+    <h1 id="greeting"></h1>
+    <p class="phrase" id="generatedPhrase"></p>
+    <button class="back-btn" onclick="backToStart()">Fazer outra</button>
+  </div>
+
+  <!-- Tela de Erro -->
+  <div class="error-page" id="errorScreen">
+    <div style="font-size: 80px; margin-bottom: 20px;">😏</div>
+    <h1>Olha lá hein...</h1>
+    <p class="error-text">Esse não sou eu não 😌</p>
+    <p>Tenta de novo com o nome certo!</p>
+    <button class="back-btn" onclick="backToStart()">Tentar novamente</button>
+  </div>
+
+  <script>
+    // === COLOQUE AQUI O NOME PRINCIPAL ===
+    const allowedNames = [
+      "Mateus",
+      "Mateus Pinha",          
+    ];
+
+    const phrases = {feliz: [
+        "Você sorrindo é o que mais ilumina o meu dia. Te amo tanto!",
+        "Sua felicidade é a minha felicidade. Obrigado por existir ❤️",
+        "Ver você feliz assim faz meu coração explodir de amor.",
+        "Esse sorriso seu é o meu lugar favorito no mundo.",
+        "Hoje o mundo tá mais bonito porque você tá feliz.",
+        "Sua alegria é contagiante, meu amor. Continue assim!",
+        "Eu me apaixono por você de novo toda vez que você sorri."
+      ],
+      triste: [
+        "Mesmo nos dias difíceis, eu tô aqui pra te abraçar forte. Te amo.",
+        "Vem cá, deixa eu te fazer sorrir de novo. Você não tá sozinha.",
+        "Pode chorar se precisar, eu seguro todas as suas lágrimas.",
+        "Eu tô do seu lado sempre, especialmente nos dias ruins.",
+        "Amanhã vai ser melhor, e eu vou estar aqui pra ver isso com você.",
+        "Teu coração pesado hoje? Deixa eu ajudar a carregar.",
+        "Você é mais forte do que pensa, mas não precisa ser forte o tempo todo."
+      ],
+      cansada: [
+        "Você é forte pra caramba, mas também pode descansar no meu colo.",
+        "Chega de carregar o mundo sozinha hoje, deixa eu cuidar de você.",
+        "Descansa um pouco, meu amor. Eu cuido do resto.",
+        "Você merece uma pausa. Vem pra meus braços.",
+        "Depois de um dia tão pesado, você ainda é a coisa mais linda pra mim.",
+        "Eu te admiro tanto por nunca desistir. Agora descansa."
+      ],
+      animada: [
+        "Essa energia sua me contagia! Vamos conquistar o mundo juntos 💪❤️",
+        "Adoro quando você tá assim, cheia de vida e fogo no olhar!",
+        "Essa versão animada sua é minha favorita.",
+        "Bora fazer esse dia ser inesquecível juntos?",
+        "Sua animação ilumina tudo ao redor. Te amo assim!",
+        "Você com essa energia é imbatível. E eu sou o cara mais sortudo do mundo."
+      ],
+      saudades: [
+        "Também tô com saudade pra caralho. Vem logo pra eu te encher de beijo.",
+        "A distância só me faz te amar ainda mais forte.",
+        "Tô contando os minutos pra te ver de novo.",
+        "Saudade de você é o único tipo de dor que eu gosto.",
+        "Vem que eu já tô com o abraço mais apertado preparado.",
+        "Nem o dia inteiro longe de você diminui o que eu sinto."
+      ],
+      amor: [
+        "Eu te amo mais do que ontem e menos do que amanhã. Sempre.",
+        "Você é o melhor que já me aconteceu na vida.",
+        "Meu coração é seu desde o primeiro dia e vai ser pra sempre.",
+        "Te amar é a coisa mais fácil e certa que eu faço todos os dias.",
+        "Você não é só minha namorada, você é meu lar.",
+        "Cada dia com você é prova que eu nasci pra te amar."
+      ],
+      default: [
+        "Não importa como você esteja, meu amor por você é constante e gigante. 💕",
+        "Só de você existir meu dia já melhora.",
+        "Eu escolho você todos os dias, em todos os seus jeitos.",
+        "Você é meu refúgio, minha paz e minha maior felicidade.",
+        "Te ter na minha vida é o maior presente que ganhei."
+      ]
+    };
+
+    function generateMessage() {
+      const feeling = document.getElementById('feeling').value.toLowerCase().trim();
+      let boyName = document.getElementById('boyName').value.trim().toLowerCase();
+
+      // Verifica se o nome digitado está na lista permitida
+      const isValid = allowedNames.some(name =>
+        boyName === name.toLowerCase()
+      );
+
+      if (!isValid) {
+        document.getElementById('inputScreen').style.display = 'none';
+        document.getElementById('errorScreen').style.display = 'flex';
+        return;
+      }
+
+      // Se for válido, gera a mensagem normal
+      let message = phrases.default[0];
+
+      if (feeling.includes('feliz') || feeling.includes('bem') || feeling.includes('ótima') || feeling.includes('alegre')) {
+        message = phrases.feliz[Math.floor(Math.random()*phrases.feliz.length)];
+      } else if (feeling.includes('triste') || feeling.includes('mal') || feeling.includes('pra baixo') || feeling.includes('chateada')) {
+        message = phrases.triste[Math.floor(Math.random()*phrases.triste.length)];
+      } else if (feeling.includes('cansad') || feeling.includes('cansaço')) {
+        message = phrases.cansada[0];
+      } else if (feeling.includes('animad') || feeling.includes('energ')) {
+        message = phrases.animada[0];
+      } else if (feeling.includes('saudad')) {
+        message = phrases.saudades[0];
+      } else if (feeling.includes('amor') || feeling.includes('te amo')) {
+        message = phrases.amor[0];
+      }
+
+      document.getElementById('inputScreen').style.display = 'none';
+      const msgScreen = document.getElementById('messageScreen');
+      msgScreen.style.display = 'flex';
+
+      document.getElementById('greeting').innerHTML = `Oi meu amor,<br><strong>Quero te dizer uma coisa:`;
+      document.getElementById('generatedPhrase').textContent = message;
+    }
+
+    function backToStart() {
+      document.getElementById('messageScreen').style.display = 'none';
+      document.getElementById('errorScreen').style.display = 'none';
+      document.getElementById('inputScreen').style.display = 'block';
+      document.getElementById('feeling').value = '';
+    }
+  </script>
+</body>
+</html>
